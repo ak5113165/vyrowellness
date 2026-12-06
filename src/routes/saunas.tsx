@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { responsive, SIZES } from "@/lib/responsive-image";
 import { pageHead, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -18,6 +18,7 @@ import { SpecialistCallout } from "@/components/specialist-callout";
 import { CabinFitFinder } from "@/components/cabin-fit-finder";
 import { Sauna3DDialog } from "@/components/sauna-3d-viewer";
 import { saunaConfigFromSelection } from "@/lib/sauna-3d-config";
+import { AUTO_ADVANCE_MS, nextStepNumber } from "@/lib/sauna-builder-steps";
 import { DownloadLink } from "@/components/download-link";
 import { saunaIdealFor, saunaRequirements, saunaTrustStrip, saunaTypeComparison } from "@/content/sauna-planning";
 // Page hero differs from the homepage hero (the VYRO spruce sauna) so the two pages don't open identically.
@@ -199,6 +200,16 @@ function SaunasPage() {
   const goStep = (n: number) => {
     setStep(n);
     requestAnimationFrame(() => document.getElementById("builder")?.scrollIntoView({ behavior: "smooth" }));
+  };
+
+  // Auto-advance: once a step is complete, move to the next one after a short pause.
+  const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (advanceTimer.current) clearTimeout(advanceTimer.current); }, []);
+  const advanceFrom = (label: string, isInfrared = infrared) => {
+    const next = nextStepNumber(isInfrared ? INFRARED_STEPS : STEPS, label);
+    if (advanceTimer.current) clearTimeout(advanceTimer.current);
+    if (next === null) return;
+    advanceTimer.current = setTimeout(() => goStep(next), AUTO_ADVANCE_MS);
   };
 
   const config3d = saunaConfigFromSelection({ room, wood, heater, panel, accessories: acc, glassFrame });
@@ -449,14 +460,14 @@ function SaunasPage() {
             <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_320px]">
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {current === "Cabin" && saunaModels.map((m) => (
-                  <Choice key={m.code} selected={room === m.code} onClick={() => chooseRoom(m.code)} image={m.image} label={`${m.size} · ${modelSize(m).dimsShort}`} title={`${m.name} ${m.code}`} copy={m.copy} price={cabinPriceLabel(m)} />
+                  <Choice key={m.code} selected={room === m.code} onClick={() => { chooseRoom(m.code); advanceFrom("Cabin", isInfraredCabin(m)); }} image={m.image} label={`${m.size} · ${modelSize(m).dimsShort}`} title={`${m.name} ${m.code}`} copy={m.copy} price={cabinPriceLabel(m)} />
                 ))}
                 {current === "Wood" && isGlass && (
                   <fieldset className="border border-border bg-card p-5 sm:col-span-2 xl:col-span-3">
                     <legend className="eyebrow px-1 text-bronze-strong">Glass frame finish</legend>
                     <div className="mt-1 flex flex-wrap gap-2">
                       {glassFrameFinishes.map((f) => (
-                        <button key={f.id} type="button" aria-pressed={glassFrame === f.id} onClick={() => setGlassFrame(glassFrame === f.id ? null : f.id)} className={`rounded-sm border px-4 py-2 text-sm transition-colors ${glassFrame === f.id ? "border-bronze bg-background" : "border-border hover:border-foreground/40"}`}>
+                        <button key={f.id} type="button" aria-pressed={glassFrame === f.id} onClick={() => { const pick = glassFrame === f.id ? null : f.id; setGlassFrame(pick); if (pick) advanceFrom("Wood"); }} className={`rounded-sm border px-4 py-2 text-sm transition-colors ${glassFrame === f.id ? "border-bronze bg-background" : "border-border hover:border-foreground/40"}`}>
                           {f.name}
                         </button>
                       ))}
@@ -465,7 +476,7 @@ function SaunasPage() {
                   </fieldset>
                 )}
                 {current === "Wood" && woods.map((w) => (
-                  <button key={w.name} type="button" aria-pressed={wood === w.name} onClick={() => setWood(w.name)} className={`relative flex flex-col border bg-card p-5 text-left transition-colors ${wood === w.name ? "border-bronze" : "border-border hover:border-foreground/40"}`}>
+                  <button key={w.name} type="button" aria-pressed={wood === w.name} onClick={() => { setWood(w.name); if (!isGlass || glassFrame) advanceFrom("Wood"); }} className={`relative flex flex-col border bg-card p-5 text-left transition-colors ${wood === w.name ? "border-bronze" : "border-border hover:border-foreground/40"}`}>
                     {wood === w.name && <span className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground"><Check className="h-3.5 w-3.5" aria-hidden /></span>}
                     <p className="eyebrow text-bronze-strong">{w.standard ? "Standard · Included" : "Upgrade · Quoted"}</p>
                     <h4 className="mt-1 font-display text-xl font-medium">{w.name}</h4>
@@ -477,19 +488,19 @@ function SaunasPage() {
                     <legend className="eyebrow px-1 text-bronze-strong">{heaterItem.name} · power rating</legend>
                     <div className="mt-1 flex flex-wrap gap-2">
                       {heaterItem.options.map((o) => (
-                        <button key={o.kw} type="button" aria-pressed={heaterKw === o.kw} onClick={() => setHeaterKw(o.kw)} className={`rounded-sm border px-4 py-2 text-sm transition-colors ${heaterKw === o.kw ? "border-bronze bg-background" : "border-border hover:border-foreground/40"}`}>
+                        <button key={o.kw} type="button" aria-pressed={heaterKw === o.kw} onClick={() => { setHeaterKw(o.kw); advanceFrom("Heater"); }} className={`rounded-sm border px-4 py-2 text-sm transition-colors ${heaterKw === o.kw ? "border-bronze bg-background" : "border-border hover:border-foreground/40"}`}>
                           {o.kw} kW · {formatInr(o.priceInr)}
                         </button>
                       ))}
                     </div>
-                    <p className="mt-3 text-xs leading-relaxed text-muted-foreground">The right rating depends on your cabin and room — our consultant confirms it before you order.</p>
+                    <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Pick a rating to continue. The right rating depends on your cabin and room — our consultant confirms it before you order.</p>
                   </fieldset>
                 )}
                 {current === "Heater" && heaters.map((h) => (
-                  <Choice key={h.name} selected={heater === h.name} disabled={!h.inStock} onClick={() => chooseHeater(h.name)} image={h.image} label={h.kind} title={h.name} copy={h.copy} price={heaterPriceLabel(h)} />
+                  <Choice key={h.name} selected={heater === h.name} disabled={!h.inStock} onClick={() => { const picking = heater !== h.name; chooseHeater(h.name); if (picking && (h.options?.length ?? 0) <= 1) advanceFrom("Heater"); }} image={h.image} label={h.kind} title={h.name} copy={h.copy} price={heaterPriceLabel(h)} />
                 ))}
                 {current === "Control" && controlPanels.map((c) => (
-                  <Choice key={c.name} selected={panel === c.name} disabled={!c.inStock} onClick={() => setPanel(panel === c.name ? null : c.name)} image={c.image} label={c.kind} title={c.name} copy={c.copy} price={c.inStock ? formatInr(c.priceInr) : `Out of stock · ${formatInr(c.priceInr)}`} />
+                  <Choice key={c.name} selected={panel === c.name} disabled={!c.inStock} onClick={() => { const pick = panel === c.name ? null : c.name; setPanel(pick); if (pick) advanceFrom("Control"); }} image={c.image} label={c.kind} title={c.name} copy={c.copy} price={c.inStock ? formatInr(c.priceInr) : `Out of stock · ${formatInr(c.priceInr)}`} />
                 ))}
                 {current === "Accessories" && accessorySets.map((a) => (
                   <Choice key={a.name} selected={acc.includes(a.name)} onClick={() => setAcc(acc.includes(a.name) ? acc.filter((x) => x !== a.name) : [...acc, a.name])} image={a.image} label={`Available in: ${a.finish}`} title={a.name} copy={a.copy} price={formatInr(a.priceInr)} />
