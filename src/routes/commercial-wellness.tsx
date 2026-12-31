@@ -20,7 +20,6 @@ import {
   whatsappLink,
 } from "@/content/site";
 import { consultationSteps } from "@/content/process";
-import { launchLabel } from "@/content/glacier-catalogue";
 import { dimsFtLabel, roomSizes } from "@/content/sauna-catalogue";
 
 import hospitalityImage from "@/assets/hospitality.jpg";
@@ -63,7 +62,7 @@ const offer = [
   {
     eyebrow: "Cold Plunge · VYRO Glacier",
     title: "The 2HP Chiller and the Project Collection",
-    copy: `The Glacier 2HP chiller is built for larger tubs and busier spaces like gyms and spas, launching ${launchLabel}. Glacier Pro, Steel, Signature and Integrated are coming soon for custom and premium projects.`,
+    copy: `The Glacier 2HP chiller is built for larger tubs and busier spaces like gyms and spas, and is available now. Glacier Pro, Steel, Signature and Integrated are coming soon for custom and premium projects.`,
     to: "/cold-plunge" as const,
     cta: "View Glacier",
   },
@@ -111,7 +110,7 @@ const faqs = [
   },
   {
     q: "Where do you install?",
-    a: `We install saunas ${saunaInstallation.label}. Glacier cold plunges launch on ${launchLabel}, available first in ${cities}.`,
+    a: `We install saunas ${saunaInstallation.label}. Glacier cold plunges are available now, installed first in ${cities}.`,
   },
   {
     q: "Do you work with architects and interior designers?",

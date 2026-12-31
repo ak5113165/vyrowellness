@@ -18,7 +18,7 @@ export const site = {
   tagline: "Heat. Cold. Calm.",
   // Used sparingly (e.g. footer / brand story).
   secondaryLine: "Sehat bhi. Shakti bhi. Sukoon bhi.",
-  announcement: "VYRO Glacier cold plunges launch 1 January 2027",
+  announcement: "VYRO Glacier cold plunges are now available",
   // Where the announcement bar links to. Leave "" for plain text.
   announcementLink: "/cold-plunge" as const,
 
@@ -67,7 +67,11 @@ export const productInterests = [
 export const exampleCities = ["Mumbai", "Delhi NCR", "Bengaluru", "Hyderabad"];
 
 // Cold Plunge launch facts confirmed by the founder (year confirmed 8 Nov 2026).
+// The Glacier launch range went on sale on this date; pages now say
+// `availabilityLabel` instead of the old pre-launch wording.
 export const coldPlungeLaunch = {
+  availableNow: true,
+  availabilityLabel: "Available now",
   day: 1,
   month: 1,
   year: 2027,
@@ -83,7 +87,7 @@ export const coldPlungeLaunch = {
 // Installation coverage confirmed by the founder (8 Nov 2026): saunas are
 // installed anywhere in India; cold plunges only in coldPlungeLaunch.serviceLocations.
 export const saunaInstallation = { panIndia: true, label: "across India" } as const;
-// Confirmed by the founder (11 Nov 2026): Haven saunas are on sale now (cold plunges launch 1 Jan 2027).
+// Confirmed by the founder (11 Nov 2026): Haven saunas are on sale now (Glacier cold plunges on sale from 1 Jan 2027).
 export const saunaAvailability = { availableNow: true, label: "Available now" } as const;
 
 // After-sales commitments — confirmed by the founder (11 Nov 2026).
@@ -198,8 +202,8 @@ export function winterSaleLive(now: number = Date.now()): boolean {
 }
 
 // Glacier line-up confirmed by the founder (8 Nov 2026): only these three
-// hero models launch on the coldPlungeLaunch date. Every other Glacier design
-// stays "coming soon" and is offered for custom and premium projects.
+// hero models launched on the coldPlungeLaunch date and are available now.
+// Every other Glacier design stays "coming soon" and is offered for custom and premium projects.
 export const glacierLaunchModels = ["Glacier Barrel", "Glacier Portable", "Glacier Acrylic"] as const;
 export const glacierProjectModels = [
   "Glacier Pro",
@@ -237,7 +241,7 @@ export const glacierDimensions: Record<GlacierLaunchModel, string> = {
 // Water capacity confirmed as a range across the launch models (not per model).
 export const glacierWaterCapacityLitres = { min: 250, max: 350 } as const;
 
-// External chillers: launch with the tubs on coldPlungeLaunch date. MRPs for
+// External chillers: launched with the tubs on the coldPlungeLaunch date and are available now. MRPs for
 // the chiller on its own (INR), confirmed by the founder (8 Nov 2026).
 export const externalChillerLaunch = {
   launchesWithTubs: true,

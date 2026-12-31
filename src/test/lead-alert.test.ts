@@ -9,7 +9,7 @@ const lead: Lead = {
   city: "Mumbai",
   productInterest: "Cold Plunge",
   homeOrBusiness: "Home",
-  message: "I'd like to register for the Glacier Barrel launch on 1 January 2027.",
+  message: "I'd like to order the Glacier Barrel or get a quote.",
 };
 
 describe("Lead alert email", () => {

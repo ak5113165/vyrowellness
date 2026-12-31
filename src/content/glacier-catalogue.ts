@@ -123,6 +123,9 @@ export function launchPrice(name: GlacierLaunchModel): { display: string; note: 
 
 export const launchLabel = coldPlungeLaunch.label;
 
+/** "Available now" — the Glacier launch range has been on sale since launchLabel. */
+export const availabilityLabel = coldPlungeLaunch.availabilityLabel;
+
 /** "+₹1,19,999" — price to upgrade from the included 1HP to the 2HP chiller. */
 export const upgradePrice = `+${formatInr(externalChillerLaunch.upgradePriceInr)}`;
 
@@ -170,7 +173,7 @@ export const chillers = [
     name: "Glacier Chiller 1HP",
     hp: 1,
     image: chiller1Img,
-    copy: "Included with every Glacier launch model. Our compact chilling system for home plunges and personal use.",
+    copy: "Included with every Glacier Barrel, Portable and Acrylic. Our compact chilling system for home plunges and personal use.",
     best: "Home & personal use",
     mrpInr: externalChillerLaunch.standaloneMrpInr[1],
   },

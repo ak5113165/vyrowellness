@@ -1,7 +1,7 @@
 // City landing pages: /locations/<slug>.
 //
 // Facts only from site.ts: saunas are installed by our team across India;
-// Glacier cold plunges launch 1 January 2027 with installation first in
+// Glacier cold plunges are available now (launched 1 January 2027), installed first in
 // Delhi NCR, Bangalore, Mumbai and Goa. The local context below describes the
 // kinds of homes and spaces in each city — no addresses, showrooms, project
 // counts or delivery times, because none are confirmed.

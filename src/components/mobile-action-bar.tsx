@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { Mail, MessageCircle, Phone } from "lucide-react";
-import { coldPlungeLaunch, site, whatsappLink } from "@/content/site";
+import { site, whatsappLink } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 // WhatsApp opening line for each page, so the team knows what the visitor
@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 const whatsappMessages: Record<string, string> = {
   "/": "Hello VYRO, I'd like to know more about your wellness products.",
   "/saunas": "Hello VYRO, I'm interested in a VYRO sauna.",
-  "/cold-plunge": `Hello VYRO, I'm interested in the Glacier cold plunges launching on ${coldPlungeLaunch.label}.`,
+  "/cold-plunge": "Hello VYRO, I'd like to order a Glacier cold plunge or get a quote.",
   "/red-light-therapy": "Hello VYRO, I'd like to hear about your red light therapy range.",
   "/commercial-wellness": "Hello VYRO, I'd like to discuss a commercial wellness project.",
   "/wellness-spaces": "Hello VYRO, I'd like to plan a complete wellness space.",
@@ -22,7 +22,7 @@ function messageFor(pathname: string): string {
   if (exact) return exact;
   const [, section, slug] = pathname.split("/");
   const product = slug ? slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ") : "";
-  if (section === "cold-plunge" && product) return `Hello VYRO, I'm interested in the ${product} cold plunge.`;
+  if (section === "cold-plunge" && product) return `Hello VYRO, I'd like to order the ${product} cold plunge or get a quote.`;
   if (section === "saunas" && product) return `Hello VYRO, I'm interested in the ${product} sauna.`;
   return defaultMessage;
 }

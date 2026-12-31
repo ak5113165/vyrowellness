@@ -288,7 +288,7 @@ TOC = [
     ("Ember Sauna Heaters", "item", None),
     ("Pulse Controls & Ritual Accessories", "item", None),
     ("Cold Plunge", "head", None),
-    ("Glacier Launch Range", "item", None),
+    ("Glacier Range", "item", None),
     ("Glacier Technical Data", "item", None),
     ("Glacier Chillers", "item", None),
     ("Glacier Project Collection", "item", None),
@@ -608,7 +608,7 @@ def glacier_opener(b: Book):
     c.rect(0, 0, W, H, stroke=0, fill=1)
     eyebrow(c, f"VYRO Glacier  ·  Made in {g['madeIn']}", M + 4, H - 92)
     title(c, M, H - 102, "Cold", "Plunge", 420, 58)
-    para(c, f"Three Glacier plunges launch on {g['launchLabel']}: Barrel, Portable and Acrylic, each with the {g['included']} included. Available first in {', '.join(g['cities'][:-1])} and {g['cities'][-1]}.",
+    para(c, f"Three Glacier plunges, available now: Barrel, Portable and Acrylic, each with the {g['included']} included. Installed first in {', '.join(g['cities'][:-1])} and {g['cities'][-1]}.",
          W / 2 + 20, H - 110, W / 2 - 20 - M, style("Body", 10, 16, MUTED))
     im = Image.open(b.d["photos"]["launchRange"])
     iw = W - 2 * M
@@ -618,16 +618,16 @@ def glacier_opener(b: Book):
     c.rect(W - M - 190, 70 + ih + 20, 190, 28, stroke=0, fill=1)
     c.setFillColor(IVORY)
     c.setFont("BodyMed", 8)
-    c.drawCentredString(W - M - 95, 70 + ih + 30, f"LAUNCHING {g['launchLabel'].upper()}", charSpace=1.2)
+    c.drawCentredString(W - M - 95, 70 + ih + 30, g['availabilityLabel'].upper(), charSpace=1.2)
     b.number()
 
 
 def glacier_range(b: Book):
     g = b.d["glacier"]
     c = b.new_page()
-    PAGES["Glacier Launch Range"] = b.page
-    b.chrome("Cold Plunge", "Glacier Launch Range")
-    title(c, M, H - 82, "Glacier", "Launch Range", 300, 30)
+    PAGES["Glacier Range"] = b.page
+    b.chrome("Cold Plunge", "Glacier Range")
+    title(c, M, H - 82, "Glacier", "Range", 300, 30)
     para(c, f"MRP includes the {g['included']}; 18% GST extra. Upgrade to the 2HP chiller for faster cooling for {g['upgradePrice']} more.",
          W / 2, H - 84, W / 2 - M, style("Body", 9, 14, MUTED))
     cols = 3
@@ -683,7 +683,7 @@ def chillers_page(b: Book):
     PAGES["Glacier Chillers"] = b.page
     b.chrome("Cold Plunge", "Glacier Chillers")
     title(c, M, H - 82, "Glacier", "Chillers", 300, 30)
-    para(c, f"Chillers launch with the tubs on {g['launchLabel']}. Every launch model includes the 1HP chiller; the 2HP is the upgrade for faster cooling ({g['upgradePrice']} over the included 1HP).",
+    para(c, f"Chillers are available now, alongside the tubs. Every Glacier Barrel, Portable and Acrylic includes the 1HP chiller; the 2HP is the upgrade for faster cooling ({g['upgradePrice']} over the included 1HP).",
          M, H - 160, 300, style("Body", 9, 14, MUTED))
     x0 = M + 340
     cw = (W - x0 - M - 18) / 2
