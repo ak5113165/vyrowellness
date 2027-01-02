@@ -10,8 +10,10 @@ import {
   glacierLaunchPricing,
   glacierProjectModels,
   glacierWaterCapacityLitres,
+  site,
 } from "@/content/site";
 import {
+  availabilityLabel,
   chillerRequirements,
   chillers,
   fromPrice,
@@ -23,9 +25,15 @@ import {
 } from "@/content/glacier-catalogue";
 
 describe("Confirmed Cold Plunge launch and installation facts", () => {
-  it("launches on 1 January 2027", () => {
+  it("launched on 1 January 2027", () => {
     expect([coldPlungeLaunch.day, coldPlungeLaunch.month, coldPlungeLaunch.year]).toEqual([1, 1, 2027]);
     expect(coldPlungeLaunch.label).toBe("1 January 2027");
+  });
+  it("is available now", () => {
+    expect(coldPlungeLaunch.availableNow).toBe(true);
+    expect(coldPlungeLaunch.availabilityLabel).toBe("Available now");
+    expect(availabilityLabel).toBe("Available now");
+    expect(site.announcement).toBe("VYRO Glacier cold plunges are now available");
   });
   it("is manufactured in Delhi", () => {
     expect(coldPlungeLaunch.manufacturingLocation).toBe("Delhi");
@@ -130,6 +138,28 @@ describe("Origin wording", () => {
         if (file !== "site.ts") expect(text, file).not.toContain("manufacturingLocation");
         expect(text, file).not.toMatch(/made in delhi/i);
       }
+    }
+  });
+});
+
+describe("Available-now wording", () => {
+  const dirs = ["src/routes", "src/components", "src/content"];
+  const files = dirs.flatMap((dir) =>
+    readdirSync(dir)
+      .filter((f) => /\.tsx?$/.test(f))
+      .map((f) => ({ name: f, text: readFileSync(join(dir, f), "utf8") })),
+  );
+  it('no longer tells visitors Glacier is "launching" or asks them to register for launch', () => {
+    for (const { name, text } of files) {
+      expect(text, name).not.toMatch(/Launching|Register for Launch|register for the .* launch/i);
+      expect(text, name).not.toMatch(/launch(es)? on \$\{launchLabel\}/);
+    }
+  });
+  it("publishes Glacier products as InStock, not PreOrder", () => {
+    for (const { name, text } of files.filter((f) => f.name.startsWith("cold-plunge"))) {
+      expect(text, name).toContain("https://schema.org/InStock");
+      expect(text, name).not.toContain("PreOrder");
+      expect(text, name).not.toContain("availabilityStarts");
     }
   });
 });

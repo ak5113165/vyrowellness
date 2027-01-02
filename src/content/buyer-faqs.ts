@@ -16,7 +16,7 @@ import {
   saunaInstallation,
   site,
 } from "@/content/site";
-import { formatInr, fromPrice, launchLabel } from "@/content/glacier-catalogue";
+import { formatInr, fromPrice } from "@/content/glacier-catalogue";
 import { dimsFtLabel, roomSizes, saunaModels } from "@/content/sauna-catalogue";
 
 const byCode = (code: string) => dimsFtLabel(saunaModels.find((m) => m.code === code)!.dimsFt);
@@ -34,11 +34,11 @@ export const saunaWarrantyFaq = {
 export const beforeYouBuyFaqs = [
   {
     q: "Where do you deliver and install?",
-    a: `We install VYRO saunas ${saunaInstallation.label}. Glacier cold plunges launch on ${launchLabel} and are installed first in ${cities}.`,
+    a: `We install VYRO saunas ${saunaInstallation.label}. Glacier cold plunges are available now and are installed first in ${cities}.`,
   },
   {
     q: "Is installation included in the price?",
-    a: `For the Glacier launch range, yes — the MRP${fromPrice ? ` (from ${fromPrice})` : ""} includes the 1HP chiller and installation; 18% GST is extra. Sauna pricing depends on the cabin and options you choose; our team handles delivery, installation and commissioning, and your quote sets out exactly what's included.`,
+    a: `For Glacier Barrel, Portable and Acrylic, yes — the MRP${fromPrice ? ` (from ${fromPrice})` : ""} includes the 1HP chiller and installation; 18% GST is extra. Sauna pricing depends on the cabin and options you choose; our team handles delivery, installation and commissioning, and your quote sets out exactly what's included.`,
   },
   {
     q: "What does a cold plunge need at my home?",
@@ -54,7 +54,7 @@ export const beforeYouBuyFaqs = [
   },
   {
     q: "Can I upgrade the chiller?",
-    a: `Yes. Every Glacier launch model comes with the 1HP chiller; you can upgrade to the 2HP for faster cooling for ${formatInr(externalChillerLaunch.upgradePriceInr)} more.`,
+    a: `Yes. Every Glacier Barrel, Portable and Acrylic comes with the 1HP chiller; you can upgrade to the 2HP for faster cooling for ${formatInr(externalChillerLaunch.upgradePriceInr)} more.`,
   },
   saunaWarrantyFaq,
   {

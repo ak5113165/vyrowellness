@@ -137,15 +137,15 @@ def glacier(data, out: Path) -> None:
         f"As of {data['asOf']} — confirm on {data['contact']['domain']}."
     )
     c = canvas.Canvas(str(out), pagesize=A4)
-    c.setTitle("VYRO Glacier — Launch Range Spec Sheet")
+    c.setTitle("VYRO Glacier — Range Spec Sheet")
     c.setAuthor("VYRO Wellness")
 
     # Page 1 — the three launch models + comparison
     c.setFillColor(IVORY); c.rect(0, 0, W, H, stroke=0, fill=1)
     band(c, "Glacier cold plunge · spec sheet")
     y = H - 88
-    eyebrow(c, f"Launching {g['launchLabel']}  ·  Made in {g['madeIn']}", M, y)
-    y = para(c, "The Glacier Launch Range", M, y - 8, W - 2 * M, style("Display", 26, 30))
+    eyebrow(c, f"{g['availabilityLabel']}  ·  Made in {g['madeIn']}", M, y)
+    y = para(c, "The Glacier Range", M, y - 8, W - 2 * M, style("Display", 26, 30))
     y = para(
         c,
         f"Three cold plunges, each sold with the VYRO {g['included']}. Available first in {cities}.",
@@ -180,7 +180,7 @@ def glacier(data, out: Path) -> None:
         rows.append([lab] + [next(s["value"] for s in m["specs"] if s["label"] == lab) for m in g["models"]])
     rows.append(["MRP + 18% GST (incl. 1HP chiller and installation)"] + [m["price"]["display"] for m in g["models"]])
     rows.append(["2HP chiller upgrade"] + [g["upgradePrice"]] * 3)
-    rows.append(["Launch"] + [g["launchLabel"]] * 3)
+    rows.append(["Availability"] + [g["availabilityLabel"]] * 3)
     first = 130
     table(c, rows, M, y - 8, [first] + [(W - 2 * M - first) / 3] * 3)
     footer(c, data, 1, 2, note)
@@ -190,7 +190,7 @@ def glacier(data, out: Path) -> None:
     c.setFillColor(IVORY); c.rect(0, 0, W, H, stroke=0, fill=1)
     band(c, "Glacier cold plunge · spec sheet")
     y = H - 88
-    eyebrow(c, f"Chilling systems  ·  Launching {g['launchLabel']}", M, y)
+    eyebrow(c, f"Chilling systems  ·  {g['availabilityLabel']}", M, y)
     y = para(c, "1HP Included. 2HP for Faster Cooling.", M, y - 8, W - 2 * M, style("Display", 20, 24))
     colw = (W - 2 * M - gap) / 2
     top = y - 16
@@ -210,7 +210,7 @@ def glacier(data, out: Path) -> None:
 
     eyebrow(c, "Installation requirements", M, y)
     rows = [[r["label"], r["value"]] for r in g["requirements"]]
-    rows += [["Water capacity (launch range)", g["waterCapacity"]], ["Installation", f"Included in MRP · first in {cities}"]]
+    rows += [["Water capacity (Glacier range)", g["waterCapacity"]], ["Installation", f"Included in MRP · first in {cities}"]]
     y = table(c, rows, M, y - 8, [170, W - 2 * M - 170], header=False, size=8.5) - 24
 
     eyebrow(c, "Coming soon · custom and premium projects", M, y)
@@ -229,7 +229,7 @@ def glacier(data, out: Path) -> None:
     ct = data["contact"]
     c.setFillColor(INK)
     c.rect(M, y - 74, W - 2 * M, 74, stroke=0, fill=1)
-    para(c, "Register for launch or talk to a specialist", M + 16, y - 14, 300, style("Display", 13, 16, color=IVORY))
+    para(c, "Order now, get a quote or talk to a specialist", M + 16, y - 14, 300, style("Display", 13, 16, color=IVORY))
     para(
         c,
         (f"Phone / WhatsApp {ct['phone']}<br/>" if ct["phone"] else "") + f"{ct['salesEmail']}  ·  {ct['domain']}/cold-plunge<br/>"

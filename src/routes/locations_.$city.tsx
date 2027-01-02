@@ -13,7 +13,7 @@ import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, pageHead } from "@/lib/seo";
 import { coldPlungeLaunch, saunaAvailability, saunaInstallation, site, whatsappLink } from "@/content/site";
 import { consultationSteps } from "@/content/process";
 import { modelSize, saunaModels, seriesSlug, roomTypes } from "@/content/sauna-catalogue";
-import { launchLabel, launchModelBySlug, launchPrice } from "@/content/glacier-catalogue";
+import { availabilityLabel, launchModelBySlug, launchPrice } from "@/content/glacier-catalogue";
 import { cityBySlug, cityPages, coldPlungeServed, type CityPage } from "@/content/locations";
 
 // City landing pages: /locations/delhi-ncr etc. Content in content/locations.ts.
@@ -28,7 +28,7 @@ function cityFaqs(c: CityPage) {
     {
       q: `Is the Glacier cold plunge available in ${c.city}?`,
       a: plunge
-        ? `Yes. ${c.city} is one of the first cities where we install Glacier cold plunges. Glacier Barrel, Portable and Acrylic launch on ${launchLabel}, each with the 1HP chiller and installation included in the MRP.`
+        ? `Yes. ${c.city} is one of the first cities where we install Glacier cold plunges. Glacier Barrel, Portable and Acrylic are available now, each with the 1HP chiller and installation included in the MRP.`
         : `Glacier cold plunge installation starts in ${coldPlungeLaunch.serviceLocations.join(", ")}. Ask us about ${c.city}.`,
     },
     {
@@ -106,7 +106,7 @@ function PickCard({ pick }: { pick: CityPage["picks"][number] }) {
       <div className="overflow-hidden bg-[#f8ecde]">
         <img src={g.image} {...responsive(g.image, "(min-width: 1024px) 33vw, 100vw")} alt={g.alt} width={1024} height={1024} loading="lazy" className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
       </div>
-      <p className="eyebrow mt-5 text-bronze-strong">Cold plunge · Launching {coldPlungeLaunch.shortLabel}</p>
+      <p className="eyebrow mt-5 text-bronze-strong">Cold plunge · {availabilityLabel}</p>
       <h3 className="mt-2 font-display text-2xl font-medium">{g.name}</h3>
       <p className="mt-1 text-sm text-foreground">
         {price.display}
@@ -163,7 +163,7 @@ function CityPageView() {
               </Link>
             </Reveal>
             <Reveal delayMs={80} className="bg-card p-8">
-              <p className="eyebrow text-bronze-strong">Glacier Cold Plunge · Launching {coldPlungeLaunch.label}</p>
+              <p className="eyebrow text-bronze-strong">Glacier Cold Plunge · {availabilityLabel}</p>
               <h3 className="mt-3 font-display text-3xl font-medium">Cold Plunges in {c.city}</h3>
               <ul className="mt-5 space-y-2.5 text-sm">
                 {[

@@ -14,7 +14,7 @@ export const Route = createFileRoute("/locations")({
     pageHead({
       path: "/locations",
       title: "Where We Install — Saunas Across India, Cold Plunges in 4 Cities | VYRO Wellness",
-      description: `Haven saunas are installed by our team ${saunaInstallation.label}. Glacier cold plunges launch ${coldPlungeLaunch.label}, installed first in ${coldPlungeLaunch.serviceLocations.join(", ")}.`,
+      description: `Haven saunas are installed by our team ${saunaInstallation.label}. Glacier cold plunges are available now, installed first in ${coldPlungeLaunch.serviceLocations.join(", ")}.`,
       jsonLd: [breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Locations", path: "/locations" }])],
     }),
   component: LocationsPage,
@@ -32,8 +32,8 @@ function LocationsPage() {
               Saunas Across India. Cold Plunges in Four Cities.
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground">
-              Haven saunas are installed by our own team {saunaInstallation.label}. Glacier cold plunges launch on{" "}
-              {coldPlungeLaunch.label}, installed first in {coldPlungeLaunch.serviceLocations.slice(0, -1).join(", ")} and{" "}
+              Haven saunas are installed by our own team {saunaInstallation.label}. Glacier cold plunges are available
+              now, installed first in {coldPlungeLaunch.serviceLocations.slice(0, -1).join(", ")} and{" "}
               {coldPlungeLaunch.serviceLocations.slice(-1)[0]}.
             </p>
           </Reveal>

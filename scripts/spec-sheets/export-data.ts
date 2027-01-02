@@ -16,6 +16,7 @@ import {
   chillers,
   formatInr,
   fromPrice,
+  availabilityLabel,
   launchLabel,
   launchModels,
   launchPrice,
@@ -53,6 +54,7 @@ const data = {
   },
   glacier: {
     launchLabel,
+    availabilityLabel,
     madeIn: coldPlungeLaunch.madeIn,
     cities: coldPlungeLaunch.serviceLocations,
     fromPrice,

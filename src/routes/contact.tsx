@@ -64,9 +64,8 @@ function ContactPage() {
                 <div>
                   <h2 className="eyebrow text-bronze-strong">Where We Install</h2>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    Saunas {saunaInstallation.label}. Glacier cold plunges first in{" "}
-                    {coldPlungeLaunch.serviceLocations.join(", ").replace(/, ([^,]*)$/, " and $1")}, launching{" "}
-                    {coldPlungeLaunch.label}.
+                    Saunas {saunaInstallation.label}. Glacier cold plunges, available now, first in{" "}
+                    {coldPlungeLaunch.serviceLocations.join(", ").replace(/, ([^,]*)$/, " and $1")}.
                   </p>
                 </div>
                 <div>

@@ -11,7 +11,7 @@ import { absoluteUrl, breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import { coldPlungeLaunch, site, whatsappLink } from "@/content/site";
 import {
   chillerRequirements,
-  launchLabel,
+  availabilityLabel,
   launchModelBySlug,
   launchModels,
   launchPrice,
@@ -24,7 +24,6 @@ import {
 // Everything shown comes from glacier-catalogue.ts / site.ts.
 
 const cities = coldPlungeLaunch.serviceLocations.join(", ").replace(/, ([^,]*)$/, " and $1");
-const launchIso = `${coldPlungeLaunch.year}-${String(coldPlungeLaunch.month).padStart(2, "0")}-${String(coldPlungeLaunch.day).padStart(2, "0")}`;
 
 function productJsonLd(m: LaunchModel) {
   const price = launchPrice(m.name);
@@ -43,8 +42,7 @@ function productJsonLd(m: LaunchModel) {
             price: priceDigits,
             priceCurrency: "INR",
             priceSpecification: { "@type": "PriceSpecification", price: priceDigits, priceCurrency: "INR", valueAddedTaxIncluded: false },
-            availability: "https://schema.org/PreOrder",
-            availabilityStarts: launchIso,
+            availability: "https://schema.org/InStock",
             url: absoluteUrl(`/cold-plunge/${m.slug}`),
           },
         }
@@ -62,10 +60,10 @@ export const Route = createFileRoute("/cold-plunge_/$model")({
     const price = launchPrice(m.name).display;
     return pageHead({
       path: `/cold-plunge/${m.slug}`,
-      title: `${m.name} Cold Plunge — ${price} MRP, Launching ${launchLabel} | VYRO Wellness`,
-      description: `${m.positioning} ${m.size}. ${price} MRP including the 1HP chiller and installation; 2HP upgrade ${upgradePrice}. Made in India, launching ${launchLabel}.`,
+      title: `${m.name} Cold Plunge — ${price} MRP, ${availabilityLabel} | VYRO Wellness`,
+      description: `${m.positioning} ${m.size}. ${price} MRP including the 1HP chiller and installation; 2HP upgrade ${upgradePrice}. Made in India, available now.`,
       ogTitle: `VYRO ${m.name} — ${price} MRP`,
-      ogDescription: `${m.positioning} Launching ${launchLabel}, available first in ${cities}.`,
+      ogDescription: `${m.positioning} Available now, installed first in ${cities}.`,
       image: "/og/cold-plunge.jpg",
       jsonLd: [
         breadcrumbJsonLd([
@@ -87,14 +85,14 @@ function GlacierModelPage() {
 
   const price = launchPrice(m.name);
   const others = launchModels.filter((o) => o.slug !== m.slug);
-  const wa = whatsappLink(`Hello VYRO, I'd like to know more about the ${m.name} launching on ${launchLabel}.`);
+  const wa = whatsappLink(`Hello VYRO, I'd like to order the ${m.name} or get a quote.`);
 
   const specRows = [
     ...m.specs,
     { label: "MRP", value: `${price.display}${price.note ? ` — ${price.note.charAt(0).toLowerCase()}${price.note.slice(1)}` : ""}` },
     { label: "2HP chiller upgrade", value: upgradePrice },
-    { label: "Water capacity (launch range)", value: waterCapacity },
-    { label: "Launch", value: `${launchLabel} · first in ${cities}` },
+    { label: "Water capacity (Glacier range)", value: waterCapacity },
+    { label: "Availability", value: `${availabilityLabel} · installed first in ${cities}` },
     { label: "Made in", value: coldPlungeLaunch.madeIn },
   ];
 
@@ -115,7 +113,7 @@ function GlacierModelPage() {
         <section className="mx-auto grid max-w-7xl gap-10 px-5 py-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:px-8 lg:py-14">
           <div className="relative">
             <span className="absolute left-4 top-4 bg-ink px-3 py-1.5 text-xs uppercase tracking-[0.18em] text-ink-foreground">
-              Launching {coldPlungeLaunch.shortLabel}
+              {availabilityLabel}
             </span>
             <img
               src={m.image}
@@ -156,7 +154,7 @@ function GlacierModelPage() {
                 href="#enquire"
                 className="inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3.5 text-xs uppercase tracking-[0.16em] text-primary-foreground transition-colors hover:bg-primary/90"
               >
-                Register for Launch <ArrowRight className="h-4 w-4" aria-hidden />
+                Order Now / Get a Quote <ArrowRight className="h-4 w-4" aria-hidden />
               </a>
               {wa && (
                 <a
@@ -206,9 +204,9 @@ function GlacierModelPage() {
           </div>
         </section>
 
-        {/* Other launch models */}
+        {/* Other Glacier models */}
         <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
-          <p className="eyebrow text-bronze-strong">Also Launching {coldPlungeLaunch.shortLabel}</p>
+          <p className="eyebrow text-bronze-strong">Also {availabilityLabel}</p>
           <div className="mt-8 grid gap-8 sm:grid-cols-2">
             {others.map((o) => (
               <Reveal key={o.slug}>
@@ -255,14 +253,14 @@ function GlacierModelPage() {
           whatsappMessage={`Hello VYRO, I'd like to talk to a specialist about the ${m.name}.`}
         />
 
-        {/* Register */}
+        {/* Order / quote */}
         <section id="enquire" className="scroll-mt-24 mx-auto max-w-7xl px-5 py-20 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
             <Reveal>
-              <p className="eyebrow text-bronze-strong">Register for Launch</p>
-              <h2 className="mt-3 font-display text-4xl font-medium leading-[1.15] sm:text-5xl">Register Your Interest</h2>
+              <p className="eyebrow text-bronze-strong">{availabilityLabel}</p>
+              <h2 className="mt-3 font-display text-4xl font-medium leading-[1.15] sm:text-5xl">Order Now / Get a Quote</h2>
               <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground">
-                Register for the {m.name} and we'll keep you updated ahead of the {launchLabel} launch. Our team
+                Tell us about your space and we'll send you a quote for the {m.name}. Our team
                 replies {site.enquiryResponseTime}.
               </p>
             </Reveal>
@@ -270,7 +268,7 @@ function GlacierModelPage() {
               <EnquiryForm
                 variant="consumer"
                 defaultProductInterest="Cold Plunge"
-                defaultMessage={`I'd like to register for the ${m.name} launch on ${launchLabel}.`}
+                defaultMessage={`I'd like to order the ${m.name} or get a quote.`}
               />
             </Reveal>
           </div>

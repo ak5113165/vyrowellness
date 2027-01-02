@@ -35,7 +35,7 @@ export const Route = createFileRoute("/")({
       path: "/",
       title: "VYRO Wellness — Premium Saunas, Cold Plunge & Red Light Therapy in India",
       description:
-        `VYRO designs and installs premium saunas ${saunaInstallation.label}, with Glacier cold plunges launching ${coldPlungeLaunch.label} and red light therapy coming soon. Book a consultation.`,
+        `VYRO designs and installs premium saunas ${saunaInstallation.label}, with Glacier cold plunges available now and red light therapy coming soon. Book a consultation.`,
       ogTitle: "VYRO — Heat. Cold. Calm.",
       ogDescription:
         "Saunas, cold plunge and red light therapy — specified for your space and installed by our team in India.",
@@ -64,11 +64,10 @@ const pillars = [
     product: true,
     name: "Cold Plunge",
     tag: "VYRO Glacier · Made in India",
-    copy: `Glacier Barrel, Portable and Acrylic — launching ${coldPlungeLaunch.label}${glacierFromPrice ? `, from ${glacierFromPrice} MRP + 18% GST, including chiller and installation` : ""}.`,
+    copy: `Glacier Barrel, Portable and Acrylic — available now${glacierFromPrice ? `, from ${glacierFromPrice} MRP + 18% GST, including chiller and installation` : ""}.`,
     to: "/cold-plunge" as const,
-    soon: true,
-    soonLabel: `Launching ${coldPlungeLaunch.shortLabel}`,
-    navLabel: `Launching ${coldPlungeLaunch.shortLabel}`,
+    soon: false,
+    badge: coldPlungeLaunch.availableNow ? coldPlungeLaunch.availabilityLabel : undefined,
   },
   {
     n: "03",
@@ -111,7 +110,7 @@ function Index() {
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-foreground/85 sm:text-lg">
               Haven sauna cabins, available now and installed by our team {saunaInstallation.label}. Glacier cold plunges,
-              made in {coldPlungeLaunch.madeIn} and launching {coldPlungeLaunch.label}. Red
+              made in {coldPlungeLaunch.madeIn} and available now. Red
               light therapy to follow.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
@@ -148,7 +147,7 @@ function Index() {
                     <span className="font-display text-xl sm:text-2xl">{p.name}</span>
                     {(p.soon || p.badge) && (
                       <span className="hidden text-xs uppercase tracking-[0.2em] text-bronze lg:inline">
-                        {p.soon ? (p.navLabel ?? "Coming Soon") : p.badge}
+                        {p.soon ? "Coming Soon" : p.badge}
                       </span>
                     )}
                   </span>
@@ -166,7 +165,7 @@ function Index() {
               { label: "Saunas", value: `Installed ${saunaInstallation.label}` },
               {
                 label: "Glacier Cold Plunge",
-                value: `Made in ${coldPlungeLaunch.madeIn} · launching ${coldPlungeLaunch.shortLabel}`,
+                value: `Made in ${coldPlungeLaunch.madeIn} · ${coldPlungeLaunch.availabilityLabel.toLowerCase()}`,
               },
               { label: "Every Enquiry", value: `Answered ${site.enquiryResponseTime}` },
             ].map(({ label, value }) => (
@@ -211,7 +210,7 @@ function Index() {
                       />
                       {(p.soon || p.badge) && (
                         <span className="absolute left-4 top-4 bg-ink px-3 py-1.5 text-xs uppercase tracking-[0.2em] text-ink-foreground">
-                          {p.soon ? (p.soonLabel ?? "Coming Soon") : p.badge}
+                          {p.soon ? "Coming Soon" : p.badge}
                         </span>
                       )}
                     </div>
@@ -219,7 +218,7 @@ function Index() {
                     <h3 className="mt-2 font-display text-3xl font-medium text-foreground">{p.name}</h3>
                     <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{p.copy}</p>
                     <span className="mt-6 inline-flex items-center gap-2 text-[13px] uppercase tracking-[0.16em] text-foreground transition-colors group-hover:text-bronze-strong">
-                      {p.to === "/cold-plunge" ? "View the Launch Range" : p.soon ? "Learn More" : "View Products"}{" "}
+                      {p.to === "/cold-plunge" ? "View the Glacier Range" : p.soon ? "Learn More" : "View Products"}{" "}
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
                     </span>
                   </Link>

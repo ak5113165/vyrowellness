@@ -14,7 +14,7 @@ import {
   saunaInstallation,
   site,
 } from "@/content/site";
-import { formatInr, launchLabel, launchModels, launchPrice, upgradePrice } from "@/content/glacier-catalogue";
+import { formatInr, launchModels, launchPrice, upgradePrice } from "@/content/glacier-catalogue";
 import { heaters, modelSize, roomTypes, saunaModels, standardWood, woods } from "@/content/sauna-catalogue";
 import saunaInterior from "@/assets/sauna.jpg";
 import stillLife from "@/assets/still-life.jpg";
@@ -215,7 +215,7 @@ const plungeChecklist: Guide = {
   blocks: [
     {
       type: "p",
-      text: `A cold plunge is simple to live with once it's in, but a little planning makes installation smooth. Glacier cold plunges launch on ${launchLabel}, installed first in ${cityList}. Here's what to check before yours arrives.`,
+      text: `A cold plunge is simple to live with once it's in, but a little planning makes installation smooth. Glacier cold plunges are available now, installed first in ${cityList}. Here's what to check before yours arrives.`,
     },
     { type: "h2", text: "1. Choose the plunge and the space" },
     {
@@ -252,7 +252,7 @@ const plungeChecklist: Guide = {
     { type: "h2", text: "4. Choose the chiller" },
     {
       type: "p",
-      text: `Every Glacier chiller cools the water down to ${externalChillerSpecs.minimumTemperatureC}°C. The 1HP chiller is included with every launch model and suits home plunges and personal use. The 2HP is the upgrade for faster cooling — ${upgradePrice} over the included 1HP — and is the more powerful option for larger tubs and busier spaces like gyms and spas. Bought on their own, the chillers' MRPs are ${formatInr(externalChillerLaunch.standaloneMrpInr[1])} (1HP) and ${formatInr(externalChillerLaunch.standaloneMrpInr[2])} (2HP).`,
+      text: `Every Glacier chiller cools the water down to ${externalChillerSpecs.minimumTemperatureC}°C. The 1HP chiller is included with every Glacier Barrel, Portable and Acrylic and suits home plunges and personal use. The 2HP is the upgrade for faster cooling — ${upgradePrice} over the included 1HP — and is the more powerful option for larger tubs and busier spaces like gyms and spas. Bought on their own, the chillers' MRPs are ${formatInr(externalChillerLaunch.standaloneMrpInr[1])} (1HP) and ${formatInr(externalChillerLaunch.standaloneMrpInr[2])} (2HP).`,
     },
     { type: "h2", text: "5. Your pre-installation checklist" },
     {

@@ -9,7 +9,7 @@ import { responsive, SIZES } from "@/lib/responsive-image";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 import { coldPlungeLaunch, saunaInstallation, site, whatsappLink } from "@/content/site";
 import { consultationSteps } from "@/content/process";
-import { fromPrice as glacierFromPrice, launchLabel } from "@/content/glacier-catalogue";
+import { fromPrice as glacierFromPrice } from "@/content/glacier-catalogue";
 // Only images of real VYRO products or neutral spaces: the hero is a spa corridor
 // with sauna doorways; the cards use the product renders from the product pages.
 import spaceImage from "@/assets/hospitality.jpg";
@@ -51,11 +51,11 @@ const elements = [
   {
     name: "Cold Plunge",
     series: "VYRO Glacier",
-    copy: `Glacier Barrel, Portable and Acrylic launch on ${launchLabel}${
+    copy: `Glacier Barrel, Portable and Acrylic are available now${
       glacierFromPrice ? `, from ${glacierFromPrice} MRP + 18% GST, including the 1HP chiller and installation` : ""
-    } — available first in ${coldPlungeLaunch.serviceLocations.join(", ")}.`,
+    } — installed first in ${coldPlungeLaunch.serviceLocations.join(", ")}.`,
     to: "/cold-plunge" as const,
-    cta: "View the Launch Range",
+    cta: "View the Glacier Range",
     image: plungeImage,
     alt: "VYRO Glacier Barrel cold plunge with its 1HP chiller and step",
   },
